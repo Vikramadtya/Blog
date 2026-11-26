@@ -1,4 +1,4 @@
-# Vending Machine
+# Desing a Vending Machine
 
 Design a vending machine that supports product selection, inventory management, payments, dispensing, change, and failure recovery.
 

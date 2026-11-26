@@ -18,15 +18,15 @@ First analyse my submission & complexity , tell me where i can improve. If there
 
 Problem Link :
 
-https://leetcode.com/problems/find-k-pairs-with-smallest-sums/
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/
 
 Problem Statement:
 
-You are given two integer arrays nums1 and nums2 sorted in non-decreasing order and an integer k.
+You are given an array prices where prices[i] is the price of a given stock on the ith day.
 
-Define a pair (u, v) which consists of one element from the first array and one element from the second array.
+You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.
 
-Return the k pairs (u1, v1), (u2, v2), ..., (uk, vk) with the smallest sums.
+Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.
 
  
 
@@ -34,42 +34,25 @@ Candidate Solution:
 
 ```java
 class Solution {
-    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+    public int maxProfit(int[] prices) {
+        int min = prices[0], max = 0;
 
-        if (nums1 == null || nums2 == null || nums1.length == 0 || nums2.length == 0)
-            return List.of();
-
-        List<List<Integer>> pairs = new ArrayList<>();
-
-        PriorityQueue<List<Integer>> pq = new PriorityQueue<List<Integer>>(
-                (a, b) -> Integer.compare(b.get(0) + b.get(1), a.get(0) + a.get(1)));
-
-        for (int i = 0; i < nums1.length; ++i) {
-            for (int j = 0; j < nums2.length; ++j) {
-
-                if (pq.size() < k) {
-                    pq.add(List.of(nums1[i], nums2[j]));
-                } else if( pq.peek().get(0) + pq.peek().get(1) > nums1[i] + nums2[j]) {
-                    pq.remove();
-                    pq.add(List.of(nums1[i], nums2[j]));
-                } else {
-                    break;
-                }
-            }
+        for(int i = 1; i < prices.length; ++i) {
+            max = Math.max(max, prices[i] - min);
+            min = Math.min(min, prices[i]);
         }
 
-        while (!pq.isEmpty())
-            pairs.add(pq.remove());
 
-        return pairs;
+
+        return max;
     }
 }
 ```
 
 Claimed Complexity:
 
-Space Complexity : O(n)
-Time Complexity : O(n^2*Log(n))
+Space Complexity : O(1)
+Time Complexity : O(n)
 
 ---
 
